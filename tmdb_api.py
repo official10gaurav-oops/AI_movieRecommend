@@ -1,7 +1,8 @@
 import requests
+import os
 
 # TMDB API Key
-API_KEY = "6dd677afb1568d9357451cbe7f400d63"
+API_KEY = os.getenv("TMDB_API_KEY", "6dd677afb1568d9357451cbe7f400d63")
 
 def fetch_poster(movie_name):
     movie_name = movie_name.split("(")[0].strip()
