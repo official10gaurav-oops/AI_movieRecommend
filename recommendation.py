@@ -5,8 +5,8 @@ from sklearn.metrics.pairwise import cosine_similarity
 # Load dataset
 movies = pd.read_csv("data/movies.csv")
 
-# Replace NaN values
-movies['genres'] = movies['genres'].fillna('')
+# Replace NaN values using .loc to avoid chained assignment warnings
+movies.loc[:, 'genres'] = movies['genres'].fillna('')
 
 # Convert genres into TF-IDF vectors
 tfidf = TfidfVectorizer(stop_words='english')
@@ -41,4 +41,3 @@ def recommend(movie_name):
 
 
 # Test
-print(recommend("Toy Story (1995)"))

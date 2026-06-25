@@ -26,5 +26,3 @@ def hybrid_recommend(movie_name, user_id):
     return final_movies[:10]
 
 
-# Test
-print(hybrid_recommend("Toy Story (1995)", 1))
